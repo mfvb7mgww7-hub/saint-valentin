@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>سؤال مهم ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    text-align: center;
+    font-family: Arial;
+    background: linear-gradient(45deg, #ff4d88, #ff99cc);
+    color: white;
+}
+
+h1 {
+    margin-top: 100px;
+    font-size: 40px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 20px;
+    margin: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #00cc66;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.2);
+}
+
+#noBtn {
+    background-color: #ff3333;
+    color: white;
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>هل تكونين عيد حبي؟ ❤️</h1>
+
+<button id="yesBtn" onclick="yes()">نعم 😍</button>
+<button id="noBtn" onmouseover="moveButton()">لا 😅</button>
+
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+document.body.addEventListener("click", function(){
+    document.getElementById("music").play();
+}, { once: true });
+
+function yes() {
+    document.body.innerHTML = `
+    <h1 style="margin-top:200px; font-size:50px;">
+    كنت نعرفك باش تقولي نعم ❤️😍<br>أحبك برشا 💖
+    </h1>`;
+}
+
+function moveButton() {
+    var button = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 150);
+    var y = Math.random() * (window.innerHeight - 80);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function createHeart() {
+    var heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
